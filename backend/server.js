@@ -1,7 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import policiesRouter from "./routes/policies.js";
 import claimsRouter from "./routes/claims.js";
 import statsRouter from "./routes/stats.js";
@@ -51,14 +52,14 @@ app.use((err, req, res, next) => {
 
 // Start server only when executed directly.
 const isMain = process.argv[1] &&
-    import.meta.url === new URL(`file://${process.argv[1]}`).href;
+    fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
 if (isMain) {
     const PORT = process.env.PORT || 5000;
 
-    app.listen(PORT, () => {
-        console.log(`Server running at http://localhost:${PORT}`);
-    });
+    app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+});
 }
 
 export default app;
