@@ -1,17 +1,20 @@
 # ClaimWise — AI-Powered Insurance Claims Assistant
 
-ClaimWise is a full-stack insurance claims management application designed for a US Property and Casualty (P&C) insurance context.
+**ClaimWise** is a full-stack insurance claims management application designed for a US Property and Casualty (P&C) insurance context. It combines interactive claims monitoring, automated preliminary assessments, and dashboard analytics to streamline the insurance claims workflow.
 
-It combines **React, Node.js, SQLite and Google Gemini AI** to streamline claim submission, preliminary claim assessment and claims monitoring through an interactive analytics dashboard.
+Built using **React, Node.js, Express, SQLite, and Google Gemini AI**, ClaimWise allows users to submit insurance claims, generate AI-powered assessments, manage claim statuses, and monitor claims through an interactive analytics dashboard.
 
-The application uses Google Gemini to generate claim summaries, classify claim categories, assess severity and provide preliminary fraud-risk indicators. A keyword-based fallback classifier ensures that claim processing can continue when the AI service is unavailable.
+### Live Demo
+
+**[Launch ClaimWise](https://claimwise-ai-insurance-assistant.vercel.app/)**
+
+**[View Source Code on GitHub](https://github.com/ishitabhoir/claimwise-ai-insurance-assistant)**
 
 ---
 
 ## Features
 
 ### 1. Interactive Claims Dashboard
-
 - Monitor total submitted claims and aggregate claim value.
 - Track claims under review and approved claims.
 - Visualise monthly claim submission trends.
@@ -21,31 +24,29 @@ The application uses Google Gemini to generate claim summaries, classify claim c
 - Update claim statuses directly from the dashboard.
 
 ### 2. AI-Powered Claim Analysis
+Integrated with Google Gemini API to generate preliminary claim assessments.
 
 - Automated claim summarisation.
-- Insurance claim category classification.
-- Preliminary severity assessment.
+- Insurance claim category identification.
+- Preliminary severity classification.
 - Preliminary fraud-risk indication.
-- Google Gemini API integration.
 - Keyword-based fallback classification when the AI service is unavailable.
 
 ### 3. Claim Management
-
 - Submit new insurance claims.
 - Associate claims with existing insurance policies.
 - Validate claim amounts against policy coverage.
 - Validate incident dates against policy periods.
-- Store claim information in SQLite.
-- Retrieve and manage claims through REST APIs.
+- Store and retrieve claim information using SQLite.
+- Manage claim statuses through REST APIs.
 
 ### 4. Backend Engineering
-
 - RESTful API architecture.
 - Parameterised SQL queries.
 - SQLite database integration.
 - Request validation and error handling.
-- Automated backend tests using Jest and Supertest.
-- GitHub Actions CI workflow.
+- Automated backend testing using Jest and Supertest.
+- Continuous integration using GitHub Actions.
 
 ---
 
@@ -53,26 +54,25 @@ The application uses Google Gemini to generate claim summaries, classify claim c
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18 |
-| Build Tool | Vite |
+| Frontend | React 18, Vite |
 | Styling | CSS |
 | HTTP Client | Axios |
 | Icons | Lucide React |
 | Data Visualisation | Recharts |
-| Backend | Node.js |
-| Backend Framework | Express.js |
-| Database | SQLite |
-| Database Driver | better-sqlite3 |
+| Backend | Node.js, Express.js |
+| Database | SQLite, better-sqlite3 |
 | AI Integration | Google Gemini API |
-| Testing | Jest |
-| API Testing | Supertest |
+| Testing | Jest, Supertest |
+| Version Control | Git, GitHub |
 | CI | GitHub Actions |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
 ---
 
 ## Application Architecture
 
-ClaimWise follows a layered architecture that separates the user interface, application logic, data storage and AI analysis.
+ClaimWise follows a layered architecture that separates the presentation layer, application logic, data storage, and AI processing.
 
 ```text
                   USER
@@ -89,10 +89,13 @@ ClaimWise follows a layered architecture that separates the user interface, appl
      AI SERVICE          SQLITE DATABASE
           |
           v
-     GEMINI API
+       GEMINI API
           |
           v
     AI ANALYSIS RESULT
+          |
+          v
+     EXPRESS API
           |
           v
      SQLITE DATABASE
@@ -102,9 +105,7 @@ ClaimWise follows a layered architecture that separates the user interface, appl
 ```
 
 ### Presentation Layer
-
 React provides the user interface for:
-
 - Claim submission.
 - Claims monitoring.
 - Status management.
@@ -112,9 +113,7 @@ React provides the user interface for:
 - AI assessment results.
 
 ### Application Layer
-
 Node.js and Express handle:
-
 - API requests and responses.
 - Claim validation.
 - Insurance policy verification.
@@ -123,25 +122,19 @@ Node.js and Express handle:
 - Dashboard statistics.
 
 ### Data Layer
-
 SQLite stores three primary entities:
-
 - Customers
 - Insurance Policies
 - Insurance Claims
 
 ### AI Layer
+The AI service sends claim information to Google Gemini to generate:
+- Claim summaries.
+- Claim category identification.
+- Severity classifications.
+- Preliminary fraud-risk indicators.
 
-The AI service sends claim information to Google Gemini.
-
-The generated assessment includes:
-
-- Claim summary.
-- Claim category.
-- Severity classification.
-- Preliminary fraud-risk indicator.
-
-A keyword-based fallback mechanism is used if Gemini is unavailable.
+A keyword-based fallback mechanism supports claim processing when Gemini is unavailable.
 
 ---
 
@@ -227,7 +220,7 @@ git --version
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/ishitabhoir/claimwise-ai-insurance-assistant.git
 cd ai-insurance-claims-assistant
 ```
 
@@ -311,10 +304,18 @@ Never commit actual API keys or environment files to a public repository.
 
 ## REST API Documentation
 
-Base URL:
+### Base URL
+
+Local development:
 
 ```text
 http://localhost:5000/api
+```
+
+Production:
+
+```text
+https://claimwise-backend-69su.onrender.com/api
 ```
 
 ### Policies
@@ -367,7 +368,6 @@ Example request:
 ```
 
 Allowed status values:
-
 - Submitted
 - Under Review
 - Approved
@@ -378,7 +378,6 @@ Allowed status values:
 **GET `/stats`**
 
 Returns aggregated dashboard statistics, including:
-
 - Total claims.
 - Total claim amount.
 - Claims grouped by status.
@@ -425,6 +424,25 @@ The workflow automates backend dependency installation and test execution.
 
 ---
 
+## Deployment
+
+ClaimWise is deployed using:
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | SQLite |
+
+The frontend communicates with the deployed backend through REST APIs.
+
+**Deployment considerations:**
+- Render's free-tier service may spin down after inactivity, resulting in slower initial requests.
+- The SQLite database on the free Render instance uses ephemeral storage. Data created during deployment may be lost when the service restarts or its filesystem is reset.
+- The application uses initial sample records when a fresh database is created.
+
+---
+
 ## Future Enhancements
 
 Potential improvements include:
@@ -435,8 +453,8 @@ Potential improvements include:
 - Retrieval-Augmented Generation (RAG) for policy document analysis.
 - Historical claim anomaly detection.
 - Audit logs and claim history tracking.
-- Production database migration to PostgreSQL or SQL Server.
-- Cloud deployment and application monitoring.
+- Migration to a persistent production database such as PostgreSQL or SQL Server.
+- Application monitoring and improved deployment reliability.
 
 ---
 
@@ -444,6 +462,6 @@ Potential improvements include:
 
 ClaimWise is an educational demonstration project.
 
-AI-generated summaries, severity classifications and fraud-risk indicators are preliminary assessments. They are not definitive fraud findings or insurance coverage decisions.
+AI-generated summaries, severity classifications, and fraud-risk indicators are preliminary assessments. They are not definitive fraud findings or insurance coverage decisions.
 
 All final claim decisions require appropriate human review.
