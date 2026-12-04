@@ -221,7 +221,7 @@ git --version
 
 ```bash
 git clone https://github.com/ishitabhoir/claimwise-ai-insurance-assistant.git
-cd ai-insurance-claims-assistant
+cd claimwise-ai-insurance-assistant
 ```
 
 ### 2. Backend Setup
