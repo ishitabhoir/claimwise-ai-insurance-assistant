@@ -34,15 +34,17 @@ function fallbackAnalysis(description, amount) {
         severity = "Critical";
     }
 
-    if (
-        /suspicious|inconsistent|staged|multiple claims|fraud/.test(text)
-    ) {
-        fraud_risk = "High";
-    } else if (
-        /missing documents|unclear|unverified/.test(text)
-    ) {
-        fraud_risk = "Medium";
-    }
+    const highRiskIndicators =
+    /staged|fraud|inconsistent|conflicting estimates|multiple claims|repeated claims|similar previous claims|disproportionate claim|inflated claim|exaggerated damage|delayed reporting|suspicious circumstances/.test(text);
+
+const mediumRiskIndicators =
+    /missing documents|unclear|unverified|incomplete information|inconsistent information/.test(text);
+
+if (highRiskIndicators) {
+    fraud_risk = "High";
+} else if (mediumRiskIndicators) {
+    fraud_risk = "Medium";
+}
 
     return {
         summary: `Automated preliminary assessment: ${claim_type} claim involving a reported loss of $${amount.toFixed(2)}. Further investigation may be required.`,
@@ -107,7 +109,28 @@ Required format:
 }
 
 Assess severity based on the reported damage and potential impact.
-Assess fraud risk cautiously. Do not treat missing information alone as evidence of fraud.
+
+Assess fraud risk using the following criteria:
+
+LOW:
+No significant suspicious indicators are present.
+
+MEDIUM:
+One minor suspicious indicator is present, or relevant information
+requires verification.
+
+HIGH:
+Multiple significant suspicious indicators are present, such as:
+- Claim amount disproportionately high compared with reported damage.
+- Conflicting repair estimates.
+- Repeated claims involving similar damage.
+- Delayed reporting combined with other inconsistencies.
+- Evidence suggesting a potentially staged incident.
+- Material inconsistencies in the claim description.
+
+Do not classify a claim as High based only on its monetary value.
+Do not treat missing information alone as evidence of fraud.
+Distinguish suspicious indicators from proven fraud.
 Do not invent facts.
 `;
 
